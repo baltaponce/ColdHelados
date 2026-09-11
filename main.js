@@ -11,7 +11,7 @@ const navToggle = document.getElementById('nav-toggle');
 const navLinks = document.getElementById('nav-links');
 
 window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 40);
+  navbar.classList.toggle('scrolled', window.scrollY > 25);
 }, { passive: true });
 
 // ── MOBILE MENU ──────────────────────────────────────────
@@ -51,7 +51,7 @@ sections.forEach(sec => observerNav.observe(sec));
 
 // ── SCROLL REVEAL ─────────────────────────────────────────
 const revealEls = document.querySelectorAll(
-  '.sabor-card, .info-card, .valor-item, .historia-content, .historia-img-wrap, .section-header, .pedido-form-wrap, .sabores-cta'
+  '.sabor-card, .producto-card, .productos-cta, .info-card, .valor-item, .historia-content, .historia-img-wrap, .section-header, .pedido-form-wrap, .sabores-cta'
 );
 
 revealEls.forEach((el, i) => {
@@ -71,38 +71,115 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 revealEls.forEach(el => revealObserver.observe(el));
 
-// ── FLAVOR FILTER ─────────────────────────────────────────
+// ── FLAVOR FILTER & EXPAND ────────────────────────────────
 const filterBtns = document.querySelectorAll('.filter-btn');
 const saborCards = document.querySelectorAll('.sabor-card');
+const btnVerMasSabores = document.getElementById('btn-ver-mas-sabores');
+const wrapVerMasSabores = document.getElementById('wrap-ver-mas-sabores');
+let saboresExpanded = false;
+
+function updateSaboresVisibility() {
+  const activeBtn = document.querySelector('.filter-btn.active');
+  const filter = activeBtn ? activeBtn.dataset.filter : 'all';
+
+  let matchIndex = 0;
+  saborCards.forEach((card) => {
+    const matches = filter === 'all' || card.dataset.category === filter;
+    if (matches) {
+      if (filter === 'all' && !saboresExpanded && matchIndex >= 3) {
+        card.classList.add('hidden');
+      } else {
+        card.classList.remove('hidden');
+        card.classList.add('visible');
+        card.style.opacity = '1';
+        card.style.transform = 'none';
+      }
+      matchIndex++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+  // Visibilidad del botón 'Ver más' en Sabores
+  if (filter === 'all' && saborCards.length > 3) {
+    if (wrapVerMasSabores) wrapVerMasSabores.style.display = 'block';
+    if (btnVerMasSabores) {
+      btnVerMasSabores.setAttribute('aria-expanded', String(saboresExpanded));
+      btnVerMasSabores.querySelector('.btn-text').textContent = saboresExpanded ? 'Ver menos' : 'Ver más sabores';
+      btnVerMasSabores.querySelector('.btn-icon').textContent = saboresExpanded ? '↑' : '↓';
+    }
+  } else {
+    if (wrapVerMasSabores) wrapVerMasSabores.style.display = 'none';
+  }
+}
 
 filterBtns.forEach(btn => {
   btn.addEventListener('click', () => {
-    // Update active state
     filterBtns.forEach(b => {
       b.classList.remove('active');
       b.setAttribute('aria-selected', 'false');
     });
     btn.classList.add('active');
     btn.setAttribute('aria-selected', 'true');
-
-    const filter = btn.dataset.filter;
-
-    saborCards.forEach((card, i) => {
-      const matches = filter === 'all' || card.dataset.category === filter;
-      if (matches) {
-        card.classList.remove('hidden');
-        // Stagger re-appearance
-        card.style.transitionDelay = `${i * 0.05}s`;
-        requestAnimationFrame(() => {
-          card.style.opacity = '1';
-          card.style.transform = '';
-        });
-      } else {
-        card.classList.add('hidden');
-      }
-    });
+    updateSaboresVisibility();
   });
 });
+
+if (btnVerMasSabores) {
+  btnVerMasSabores.addEventListener('click', () => {
+    saboresExpanded = !saboresExpanded;
+    updateSaboresVisibility();
+    if (!saboresExpanded) {
+      document.getElementById('sabores').scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+}
+
+// Inicializar estado de Sabores
+updateSaboresVisibility();
+
+// ── PRODUCTOS EXPAND ──────────────────────────────────────
+const productoCards = document.querySelectorAll('.producto-card');
+const btnVerMasProductos = document.getElementById('btn-ver-mas-productos');
+const wrapVerMasProductos = document.getElementById('wrap-ver-mas-productos');
+let productosExpanded = false;
+
+function updateProductosVisibility() {
+  productoCards.forEach((card, i) => {
+    if (!productosExpanded && i >= 3) {
+      card.classList.add('hidden');
+    } else {
+      card.classList.remove('hidden');
+      card.classList.add('visible');
+      card.style.opacity = '1';
+      card.style.transform = 'none';
+    }
+  });
+
+  if (productoCards.length > 3) {
+    if (wrapVerMasProductos) wrapVerMasProductos.style.display = 'block';
+    if (btnVerMasProductos) {
+      btnVerMasProductos.setAttribute('aria-expanded', String(productosExpanded));
+      btnVerMasProductos.querySelector('.btn-text').textContent = productosExpanded ? 'Ver menos' : 'Ver más productos';
+      btnVerMasProductos.querySelector('.btn-icon').textContent = productosExpanded ? '↑' : '↓';
+    }
+  } else {
+    if (wrapVerMasProductos) wrapVerMasProductos.style.display = 'none';
+  }
+}
+
+if (btnVerMasProductos) {
+  btnVerMasProductos.addEventListener('click', () => {
+    productosExpanded = !productosExpanded;
+    updateProductosVisibility();
+    if (!productosExpanded) {
+      document.getElementById('productos').scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+}
+
+// Inicializar estado de Productos
+updateProductosVisibility();
 
 // ── TOAST NOTIFICATION ────────────────────────────────────
 const toast = document.getElementById('toast');
@@ -174,10 +251,17 @@ form.addEventListener('submit', (e) => {
 // ── HERO PARALLAX ─────────────────────────────────────────
 const heroImg = document.querySelector('.hero-img');
 if (heroImg) {
+  let parallaxTicking = false;
   window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
-    if (scrollY < window.innerHeight) {
-      heroImg.style.transform = `scale(1.05) translateY(${scrollY * 0.15}px)`;
+    if (!parallaxTicking) {
+      window.requestAnimationFrame(() => {
+        const scrollY = window.scrollY;
+        if (scrollY < window.innerHeight) {
+          heroImg.style.transform = `scale(1.05) translateY(${scrollY * 0.15}px)`;
+        }
+        parallaxTicking = false;
+      });
+      parallaxTicking = true;
     }
   }, { passive: true });
 }

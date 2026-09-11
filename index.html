@@ -27,6 +27,7 @@
       <ul class="nav-links" id="nav-links" role="list">
         <li><a href="#inicio" class="nav-link" id="nav-inicio">Inicio</a></li>
         <li><a href="#sabores" class="nav-link" id="nav-sabores">Sabores</a></li>
+        <li><a href="#productos" class="nav-link" id="nav-productos">Productos</a></li>
         <li><a href="#historia" class="nav-link" id="nav-historia">Nuestra Historia</a></li>
         <li><a href="#contacto" class="nav-link" id="nav-contacto">Contacto</a></li>
         <li><a href="#contacto" class="nav-cta" id="nav-pedir">Hacer Pedido</a></li>
@@ -61,11 +62,6 @@
         <div class="stat" id="stat-años">
           <span class="stat-num">100%</span>
           <span class="stat-label">Artesanal</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat" id="stat-clientes">
-          <span class="stat-num">❤️</span>
-          <span class="stat-label">Con Amor</span>
         </div>
       </div>
     </div>
@@ -102,10 +98,6 @@
               <span class="tag">Sin TACC</span>
               <span class="tag">Vegetariano</span>
             </div>
-            <div class="sabor-footer">
-              <span class="sabor-price">$2.500 <small>/ bocha</small></span>
-              <button class="btn-agregar" id="agregar-chocolate" aria-label="Agregar Chocolate al pedido">+ Agregar</button>
-            </div>
           </div>
         </article>
 
@@ -120,10 +112,6 @@
             <div class="sabor-tags">
               <span class="tag">Vegetariano</span>
             </div>
-            <div class="sabor-footer">
-              <span class="sabor-price">$2.500 <small>/ bocha</small></span>
-              <button class="btn-agregar" id="agregar-dulce" aria-label="Agregar Dulce de Leche al pedido">+ Agregar</button>
-            </div>
           </div>
         </article>
 
@@ -137,10 +125,6 @@
             <div class="sabor-tags">
               <span class="tag">Sin TACC</span>
               <span class="tag">Sin lactosa</span>
-            </div>
-            <div class="sabor-footer">
-              <span class="sabor-price">$2.200 <small>/ bocha</small></span>
-              <button class="btn-agregar" id="agregar-frutilla" aria-label="Agregar Frutilla al pedido">+ Agregar</button>
             </div>
           </div>
         </article>
@@ -157,10 +141,6 @@
               <span class="tag">Gourmet</span>
               <span class="tag">Sin TACC</span>
             </div>
-            <div class="sabor-footer">
-              <span class="sabor-price">$3.000 <small>/ bocha</small></span>
-              <button class="btn-agregar" id="agregar-pistacho" aria-label="Agregar Pistacho al pedido">+ Agregar</button>
-            </div>
           </div>
         </article>
 
@@ -175,10 +155,6 @@
               <span class="tag">Sin TACC</span>
               <span class="tag">Sin lactosa</span>
               <span class="tag">Vegano</span>
-            </div>
-            <div class="sabor-footer">
-              <span class="sabor-price">$2.500 <small>/ bocha</small></span>
-              <button class="btn-agregar" id="agregar-mango" aria-label="Agregar Mango al pedido">+ Agregar</button>
             </div>
           </div>
         </article>
@@ -195,18 +171,228 @@
               <span class="tag">Sin lactosa</span>
               <span class="tag">Vegano</span>
             </div>
-            <div class="sabor-footer">
-              <span class="sabor-price">$2.000 <small>/ bocha</small></span>
-              <button class="btn-agregar" id="agregar-limon" aria-label="Agregar Sorbete de Limón al pedido">+ Agregar</button>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="ver-mas-wrap" id="wrap-ver-mas-sabores">
+        <button class="btn btn-ver-mas" id="btn-ver-mas-sabores" aria-expanded="false" aria-controls="sabores-grid">
+          <span class="btn-text">Ver más sabores</span>
+          <span class="btn-icon">↓</span>
+        </button>
+      </div>
+
+      <div class="sabores-cta">
+        <p>¿Querés ver todos nuestros sabores? Visitanos en la heladería o consultá por WhatsApp.</p>
+        <a href="https://wa.me/5491112345678" class="btn btn-primary" id="btn-whatsapp" target="_blank" rel="noopener noreferrer">
+          💬 Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ PRODUCTOS ═══════════════════════════════════ -->
+  <section id="productos" class="section productos-section" aria-label="Nuestros productos">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">✨ Variedad y Carta</span>
+        <h2 class="section-title">Nuestros <span class="accent">Productos</span></h2>
+        <p class="section-subtitle">Mucho más que helado. Conocé toda nuestra variedad artesanal elaborada con los mejores ingredientes.</p>
+      </div>
+
+      <div class="productos-grid" id="productos-grid" role="list">
+
+        <!-- 1. Palitos de Helado -->
+        <article class="producto-card" role="listitem" id="prod-palitos">
+          <div class="producto-img-wrap">
+            <img src="images/prod_palitos.jpg" alt="Palitos de Helado Artesanales" class="producto-img" loading="lazy" />
+            <span class="producto-badge">100% Artesanales</span>
+          </div>
+          <div class="producto-body">
+            <h3 class="producto-title">Palitos de Helado</h3>
+            <p class="producto-desc">Prácticos y deliciosos para todas las edades. Elaborados con fruta fresca seleccionada y cremas de primera calidad.</p>
+            <div class="producto-variantes">
+              <span class="variantes-label">Variedades:</span>
+              <div class="producto-chips">
+                <span class="chip">Agua</span>
+                <span class="chip">Crema</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Helado por peso -->
+        <article class="producto-card" role="listitem" id="prod-helado-peso">
+          <div class="producto-img-wrap">
+            <img src="images/prod_helado_peso.jpg" alt="Helado por Peso en pote térmico" class="producto-img" loading="lazy" />
+            <span class="producto-badge">Elaboración Diaria</span>
+          </div>
+          <div class="producto-body">
+            <h3 class="producto-title">Helado por Peso</h3>
+            <p class="producto-desc">Llevate tus sabores preferidos en potes térmicos que conservan la temperatura y textura ideal para disfrutar en casa.</p>
+            <div class="producto-variantes">
+              <span class="variantes-label">Presentaciones:</span>
+              <div class="producto-chips">
+                <span class="chip">1/4 kg</span>
+                <span class="chip">1/2 kg</span>
+                <span class="chip">1 kg</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Cucuruchos -->
+        <article class="producto-card" role="listitem" id="prod-cucuruchos">
+          <div class="producto-img-wrap">
+            <img src="images/prod_cucuruchos.jpg" alt="Cucuruchos de helado artesanal" class="producto-img" loading="lazy" />
+            <span class="producto-badge">Crocante & Fresco</span>
+          </div>
+          <div class="producto-body">
+            <h3 class="producto-title">Cucuruchos</h3>
+            <p class="producto-desc">Conos artesanales crujientes y horneados, combinados con las bochas de tus sabores favoritos a elección.</p>
+            <div class="producto-variantes">
+              <span class="variantes-label">Tamaños:</span>
+              <div class="producto-chips">
+                <span class="chip">Simple</span>
+                <span class="chip">Doble</span>
+                <span class="chip">Triple</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Hielo -->
+        <article class="producto-card" role="listitem" id="prod-hielo">
+          <div class="producto-img-wrap">
+            <img src="images/prod_hielo.jpg" alt="Bolsa de Hielo rolito cristalino" class="producto-img" loading="lazy" />
+            <span class="producto-badge">Siempre Frío</span>
+          </div>
+          <div class="producto-body">
+            <h3 class="producto-title">Hielo</h3>
+            <p class="producto-desc">Bolsas de hielo en rolito, cristalino y de larga duración para mantener bien frías tus bebidas en reuniones y asados.</p>
+            <div class="producto-variantes">
+              <span class="variantes-label">Formato:</span>
+              <div class="producto-chips">
+                <span class="chip">Bolsa Rolito</span>
+                <span class="chip">Para Eventos</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Tortas Heladas -->
+        <article class="producto-card" role="listitem" id="prod-tortas">
+          <div class="producto-img-wrap">
+            <img src="images/prod_tortas.jpg" alt="Tortas Heladas artesanales" class="producto-img" loading="lazy" />
+            <span class="producto-badge">Para Celebrar</span>
+          </div>
+          <div class="producto-body">
+            <h3 class="producto-title">Tortas Heladas</h3>
+            <p class="producto-desc">El centro de mesa perfecto para festejos y cumpleaños. Deliciosas combinaciones de helado con base crocante y cobertura artesanal.</p>
+            <div class="producto-variantes">
+              <span class="variantes-label">Opciones:</span>
+              <div class="producto-chips">
+                <span class="chip">Cumpleaños</span>
+                <span class="chip">Eventos</span>
+                <span class="chip">A Pedido</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Ensalada de Fruta -->
+        <article class="producto-card" role="listitem" id="prod-ensalada">
+          <div class="producto-img-wrap">
+            <img src="images/prod_ensalada.jpg" alt="Ensalada de Fruta fresca con bocha de helado" class="producto-img" loading="lazy" />
+            <span class="producto-badge">Fresco & Saludable</span>
+          </div>
+          <div class="producto-body">
+            <h3 class="producto-title">Ensalada de Fruta</h3>
+            <p class="producto-desc">Selección de frutas frescas de estación cortadas en el día. Una alternativa liviana, sana y llena de sabor natural.</p>
+            <div class="producto-variantes">
+              <span class="variantes-label">Servido:</span>
+              <div class="producto-chips">
+                <span class="chip">Natural</span>
+                <span class="chip">Con Bocha de Helado</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Salsas -->
+        <article class="producto-card" role="listitem" id="prod-salsas">
+          <div class="producto-img-wrap">
+            <img src="images/prod_salsas.jpg" alt="Salsas artesanales y toppings" class="producto-img" loading="lazy" />
+            <span class="producto-badge">Toppings</span>
+          </div>
+          <div class="producto-body">
+            <h3 class="producto-title">Salsas</h3>
+            <p class="producto-desc">Coroná tu helado o postre favorito con nuestras salsas artesanales preparadas con los ingredientes más ricos.</p>
+            <div class="producto-variantes">
+              <span class="variantes-label">Sabores:</span>
+              <div class="producto-chips">
+                <span class="chip">Chocolate</span>
+                <span class="chip">Dulce de Leche</span>
+                <span class="chip">Frutos Rojos</span>
+                <span class="chip">Caramelo</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. Postres -->
+        <article class="producto-card" role="listitem" id="prod-postres">
+          <div class="producto-img-wrap">
+            <img src="images/prod_postres.jpg" alt="Postres y bombones helados" class="producto-img" loading="lazy" />
+            <span class="producto-badge">Especialidades</span>
+          </div>
+          <div class="producto-body">
+            <h3 class="producto-title">Postres</h3>
+            <p class="producto-desc">Bombones helados, almendrados tradicionales y copas heladas individuales listos para llevar a tu mesa.</p>
+            <div class="producto-variantes">
+              <span class="variantes-label">Especialidades:</span>
+              <div class="producto-chips">
+                <span class="chip">Bombón Suizo</span>
+                <span class="chip">Bombón Escocés</span>
+                <span class="chip">Almendrado</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. Licuados -->
+        <article class="producto-card" role="listitem" id="prod-licuados">
+          <div class="producto-img-wrap">
+            <img src="images/prod_licuados.jpg" alt="Licuados y batidos de fruta natural" class="producto-img" loading="lazy" />
+            <span class="producto-badge">Fruta Real</span>
+          </div>
+          <div class="producto-body">
+            <h3 class="producto-title">Licuados</h3>
+            <p class="producto-desc">Batidos súper refrescantes y nutritivos, preparados al momento con fruta natural de estación seleccionada.</p>
+            <div class="producto-variantes">
+              <span class="variantes-label">Preparación:</span>
+              <div class="producto-chips">
+                <span class="chip">Con Agua</span>
+                <span class="chip">Con Leche</span>
+                <span class="chip">Fruta Natural</span>
+              </div>
             </div>
           </div>
         </article>
 
       </div>
 
-      <div class="sabores-cta">
-        <p>¿Querés ver todos nuestros sabores? Visitanos en la heladería o consultá por WhatsApp.</p>
-        <a href="https://wa.me/5491112345678" class="btn btn-primary" id="btn-whatsapp" target="_blank" rel="noopener noreferrer">
+      <div class="ver-mas-wrap" id="wrap-ver-mas-productos">
+        <button class="btn btn-ver-mas" id="btn-ver-mas-productos" aria-expanded="false" aria-controls="productos-grid">
+          <span class="btn-text">Ver más productos</span>
+          <span class="btn-icon">↓</span>
+        </button>
+      </div>
+
+      <div class="productos-cta">
+        <p>¿Tenés alguna consulta sobre sabores o querés encargar para tu reunión o evento?</p>
+        <a href="https://wa.me/5491112345678" class="btn btn-primary" id="btn-whatsapp-productos" target="_blank" rel="noopener noreferrer">
           💬 Consultar por WhatsApp
         </a>
       </div>
@@ -220,7 +406,7 @@
         <img src="images/historia.jpg" alt="Interior de la heladería Cold Helados" class="historia-img" loading="lazy" />
         <div class="historia-img-badge">
           <span class="historia-badge-icon">🍦</span>
-          <span class="historia-badge-text">Hecho con<br /><strong>Amor</strong></span>
+          <span class="historia-badge-text">Tradición<br /><strong>Artesanal</strong></span>
         </div>
       </div>
       <div class="historia-content">
@@ -359,7 +545,7 @@
   <footer class="footer" role="contentinfo">
     <div class="container footer-container">
       <div class="footer-brand">
-        <img src="images/logo.png" alt="Cold Helados logo" class="logo-img footer-logo-img" />
+        <img src="images/logo_trimmed.png" alt="Cold Helados logo" class="footer-logo-img" />
         <p class="footer-tagline">El sabor más frío de la ciudad.</p>
       </div>
       <div class="footer-links">
@@ -367,6 +553,7 @@
         <ul>
           <li><a href="#inicio">Inicio</a></li>
           <li><a href="#sabores">Sabores</a></li>
+          <li><a href="#productos">Productos</a></li>
           <li><a href="#historia">Nuestra Historia</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
@@ -380,7 +567,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 Cold Helados — Hecho con ❤️ en Capitán Sarmiento.</p>
+      <p>© 2026 Cold Helados — Capitán Sarmiento, Buenos Aires.</p>
     </div>
   </footer>
 
